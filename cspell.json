@@ -1,0 +1,16 @@
+{
+  "version": "0.2",
+  "language": "en-GB",
+  "words": [
+    "dvh",
+    "maskable",
+    "Oxfmt",
+    "Oxlint",
+    "playwright",
+    "Playwright",
+    "precaching",
+    "tabber",
+    "Workbox"
+  ],
+  "ignorePaths": ["node_modules", "dist", "coverage", "package-lock.json", "examples"]
+}

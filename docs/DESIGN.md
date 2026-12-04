@@ -42,14 +42,14 @@ The two files in `examples/` show the common shape of a text tab:
 
 Real-world tab files also vary in ways the app must handle:
 
-| Variation | Handling |
-| --- | --- |
-| Windows line endings (`\r\n`) or old Mac (`\r`) | Normalised to `\n`. |
-| Tab characters used for spacing | Expanded to spaces at 8-column tab stops, so columns line up and can be counted. |
-| Trailing spaces, trailing blank lines | Removed. Otherwise they make a line seem wider than it looks. |
-| UTF-8, with or without a byte order mark (BOM) | Decoded as UTF-8. The BOM is dropped. |
-| Windows-1252 (common in older tabs) | If the bytes are not valid UTF-8, decoded as Windows-1252. |
-| Empty file, a binary file, or a very large file | Rejected with a clear message (see [Errors](#errors)). |
+| Variation                                       | Handling                                                      |
+| ----------------------------------------------- | ------------------------------------------------------------- |
+| Windows line endings (`\r\n`) or old Mac (`\r`) | Normalised to `\n`.                                           |
+| Tab characters used for spacing                 | Expanded to spaces at 8-column tab stops, so columns line up. |
+| Trailing spaces, trailing blank lines           | Removed. Otherwise they make a line seem wider than it looks. |
+| UTF-8, with or without a byte order mark (BOM)  | Decoded as UTF-8. The BOM is dropped.                         |
+| Windows-1252 (common in older tabs)             | If the bytes are not valid UTF-8, decoded as Windows-1252.    |
+| Empty file, a binary file, or a very large file | Rejected with a clear message (see [Errors](#errors)).        |
 
 The text is always inserted with `textContent`, never as HTML, so a file cannot inject markup or scripts.
 
@@ -77,12 +77,12 @@ Pinch zoom is never disabled, so the user can still zoom into a part of the tab.
 
 Errors are shown in a message area above the tab with `role="alert"`. If a tab is already on screen, it stays.
 
-| Error kind | Cause | Message |
-| --- | --- | --- |
-| `empty` | The file has no visible text. | "This file is empty." |
-| `tooLarge` | The file is larger than 1 MB. | "This file is too large to be a text tab." |
-| `binary` | The text contains NUL characters. | "This file does not look like a text tab." |
-| `unreadable` | The browser cannot read the file. | "Cannot read this file. Try again." |
+| Error kind   | Cause                             | Message                                    |
+| ------------ | --------------------------------- | ------------------------------------------ |
+| `empty`      | The file has no visible text.     | "This file is empty."                      |
+| `tooLarge`   | The file is larger than 1 MB.     | "This file is too large to be a text tab." |
+| `binary`     | The text contains NUL characters. | "This file does not look like a text tab." |
+| `unreadable` | The browser cannot read the file. | "Cannot read this file. Try again."        |
 
 The messages live in one lookup map keyed by error kind.
 
@@ -146,13 +146,13 @@ src/
 
 ## Tooling
 
-| Tool | Use |
-| --- | --- |
-| Node 26 (`.nvmrc`), npm | Runtime and package manager. |
-| Vite+ (`vp`) | Dev server, build, Oxlint (type-aware), Oxfmt, Vitest. |
-| TypeScript | Strict, browser settings, `noEmit`. Vite+ runs the typecheck. |
-| Vitest | Node unit tests for `src/domain`, browser tests in Playwright Chromium for `src/ui`. |
-| vite-plugin-pwa | Manifest and service worker (milestone 5). |
+| Tool                    | Use                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------ |
+| Node 26 (`.nvmrc`), npm | Runtime and package manager.                                                         |
+| Vite+ (`vp`)            | Dev server, build, Oxlint (type-aware), Oxfmt, Vitest.                               |
+| TypeScript              | Strict, browser settings, `noEmit`. Vite+ runs the typecheck.                        |
+| Vitest                  | Node unit tests for `src/domain`, browser tests in Playwright Chromium for `src/ui`. |
+| vite-plugin-pwa         | Manifest and service worker (milestone 5).                                           |
 
 Scripts: `dev`, `build`, `preview`, `check`, `fix`, `lint`, `format`, `test`, `test:watch`, `test:coverage`.
 

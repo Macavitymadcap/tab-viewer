@@ -5,3 +5,7 @@ coverage/
 .env
 .env.*
 !.env.example
+.vite/
+.vitest/
+*.local
+CLAUDE.local.md
