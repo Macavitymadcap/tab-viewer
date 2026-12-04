@@ -14,7 +14,7 @@ The app runs entirely in the browser. It is a static site on GitHub Pages with n
 - Showing the tab exactly as written: monospace, no wrapping, whitespace kept.
 - Scaling the text so the longest line fits the screen width (fit to width).
 - Light and dark themes that follow the system setting.
-- An installable **Progressive Web App (PWA)** that works offline after the first load (milestone 5).
+- An installable **Progressive Web App (PWA)** that works offline after the first load (milestone 4).
 
 ### Out of scope (for now)
 
@@ -63,8 +63,9 @@ Shown on first load. It contains the app name, one sentence that explains what t
 
 ### Viewing a tab
 
-1. The user taps **Open tab**. The button opens the system file picker through a hidden
-   `<input type="file" accept=".txt,text/plain">`.
+1. The user taps **Open tab** and the system file picker opens. **Open tab** is a `<label>` styled as a button,
+   around a visually hidden `<input type="file" accept=".txt,text/plain">`, so the native input keeps its
+   semantics and keyboard support.
 2. The app reads the file, decodes and normalises it, and shows it in a `<pre>` element.
 3. The page title becomes `<file name without .txt> - Tab Viewer`, and the header shows the same name.
 4. The font size is set so the longest line fits the screen width.
@@ -114,6 +115,8 @@ the phone is upright and about 15 px when it is turned sideways.
 - `color-scheme: light dark` on `:root`, and colour tokens built with `light-dark()`, so the app follows the system
   setting. Dark mode is the main case and gets the most care.
 - Two `<meta name="theme-color">` tags, one for each scheme, so the Chrome toolbar matches.
+- `<meta name="text-scale" content="scale">`, so the app text follows the Android font size setting. The tab
+  itself ignores it, because fit to width sets its size.
 - Plain CSS with custom properties. No CSS framework.
 - `100dvh` and safe-area padding (`env(safe-area-inset-*)`), with `viewport-fit=cover`.
 - A visible `:focus-visible` outline on every control.
@@ -130,6 +133,7 @@ src/
     normalise.ts          line endings, tab expansion, trailing whitespace
     measure.ts            longest line length
     validate.ts           file size and content rules, error kinds and messages
+    tab-file.ts           bytes -> tab text (all the steps above), title from file name
     fit.ts                font size from columns, width and ratio
   ui/                     DOM code, tested in a real browser
     app.ts                App class: file input, header, errors, title
@@ -152,7 +156,7 @@ src/
 | Vite+ (`vp`)            | Dev server, build, Oxlint (type-aware), Oxfmt, Vitest.                               |
 | TypeScript              | Strict, browser settings, `noEmit`. Vite+ runs the typecheck.                        |
 | Vitest                  | Node unit tests for `src/domain`, browser tests in Playwright Chromium for `src/ui`. |
-| vite-plugin-pwa         | Manifest and service worker (milestone 5).                                           |
+| vite-plugin-pwa         | Manifest and service worker (milestone 4).                                           |
 
 Scripts: `dev`, `build`, `preview`, `check`, `fix`, `lint`, `format`, `test`, `test:watch`, `test:coverage`.
 
@@ -179,9 +183,10 @@ Each milestone is one branch and one pull request, named `tab-viewer-NNNN`.
 
 1. `tab-viewer-0001`: this design document.
 2. `tab-viewer-0002`: scaffold, tooling, CI and Pages deployment of a placeholder page.
-3. `tab-viewer-0003`: domain logic (`decode`, `normalise`, `measure`, `validate`, `fit`) with full test coverage.
-4. `tab-viewer-0004`: the viewer UI (open a file, show it, fit to width, errors, theme) with browser tests.
-5. `tab-viewer-0005`: PWA: manifest, icons, offline precaching, update prompt.
+3. `tab-viewer-0003`: domain logic (`decode`, `normalise`, `measure`, `validate`, `fit`) with full test coverage,
+   and the viewer UI (open a file, show it, fit to width, errors, theme) with browser tests. These two milestones
+   shipped together in one pull request.
+4. `tab-viewer-0004`: PWA: manifest, icons, offline precaching, update prompt.
 
 ## Later ideas
 
