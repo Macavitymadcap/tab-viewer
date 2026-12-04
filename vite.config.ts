@@ -6,7 +6,6 @@ export default defineConfig({
   base: '/tab-viewer/',
 
   test: {
-    passWithNoTests: true,
     coverage: {
       provider: 'v8',
       include: ['src/**/*.ts'],
