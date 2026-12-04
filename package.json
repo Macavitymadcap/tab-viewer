@@ -1,16 +1,33 @@
 {
   "name": "tab-viewer",
   "version": "1.0.0",
-  "description": "",
-  "main": "dist/index.js",
+  "description": "A PWA for reading plaintext guitar and bass tabs",
   "scripts": {
-    "build": "tsc",
-    "dev": "tsx watch src/index.ts",
-    "start": "node dist/index.js",
-    "typecheck": "tsc --noEmit"
+    "dev": "vp dev",
+    "build": "vp build",
+    "preview": "vp preview",
+    "check": "vp check",
+    "fix": "vp check --fix",
+    "lint": "vp lint",
+    "fmt": "vp fmt",
+    "test": "vp test run",
+    "test:watch": "vp test watch",
+    "test:coverage": "vp test coverage"
   },
-  "keywords": [],
-  "author": "",
+  "engines": {
+    "node": ">=26"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vitest": "5.1.2"
+  },
+  "author": "Dan Kiernan",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "devDependencies": {
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "playwright": "^1.65.1",
+    "vite-plus": "^1.9.0"
+  }
 }
